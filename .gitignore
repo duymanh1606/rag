@@ -1,0 +1,59 @@
+# 1. Môi trường ảo (Virtual Environments)
+
+.venv/
+venv/
+env/
+.env/
+
+# 2. Cấu hình Editor / IDE
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 3. File sinh ra trong quá trình chạy Python
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# 4. Biến môi trường (Chứa API Key, Password)
+
+.env
+.env.*
+!.env.example
+
+# 5. Dữ liệu và Model AI (Tránh push file nặng)
+
+*.csv
+*.dat
+*.pkl
+*.h5
+*.pt
+*.pth
+*.onnx
+/models/
+datasets/
+data/
+
+
+# 7. OS generated files
+
+.DS_Store
+Thumbs.db
+
+
+cache/
+temp_files/
+# 8.
+.env
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+node_modules/
+dist/
+.vscode/
