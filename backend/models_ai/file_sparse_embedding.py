@@ -2,8 +2,9 @@ import os
 
 from fastembed import SparseTextEmbedding
 
-# Sử dụng mô hình SPLADE++ để tạo Sparse Vector (mạnh nhất cho Hybrid Search)
-SPARSE_MODEL_NAME = "prithivida/Splade_PP_en_v1"
+# Sử dụng BM25 để tạo Sparse Vector cho Hybrid Search
+# Lưu ý: IDF do Qdrant tính (SparseVectorParams(modifier=IDF)), model chỉ sinh trọng số TF
+SPARSE_MODEL_NAME = "Qdrant/bm25"
 BATCH_SIZE = 50
 CACHE_DIR = os.getenv("FASTEMBED_CACHE_DIR", os.path.join(os.path.dirname(__file__), "../cache"))
 os.makedirs(CACHE_DIR, exist_ok=True)
@@ -52,5 +53,23 @@ def embed_sparse_chunks(input_data, batch_size = BATCH_SIZE):
     except Exception as e:
         import traceback
         print(f"[!] Lỗi khi thực hiện Sparse Embedding: {e}")
+        traceback.print_exc()
+        return []
+
+
+def embed_sparse_query(query):
+    """
+    Sparse embedding cho câu hỏi. BM25 dùng query_embed (mỗi token trọng số 1),
+    khác với embed() dành cho tài liệu (trọng số TF đã chuẩn hoá theo độ dài).
+    """
+    if sparse_model is None:
+        print("[!] Mô hình Sparse chưa được khởi tạo thành công.")
+        return []
+
+    try:
+        return list(sparse_model.query_embed(query))
+    except Exception as e:
+        import traceback
+        print(f"[!] Lỗi khi thực hiện Sparse Embedding cho câu hỏi: {e}")
         traceback.print_exc()
         return []

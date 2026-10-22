@@ -74,7 +74,7 @@ try:
                     'dense': rest.VectorParams(size=768, distance=rest.Distance.COSINE)
                 },
                 sparse_vectors_config={
-                    'sparse': rest.SparseVectorParams()
+                    'sparse': rest.SparseVectorParams(modifier=rest.Modifier.IDF)
                 }
             )
             logger.info("Initialized Qdrant collection: %s", COLLECTION_NAME)

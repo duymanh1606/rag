@@ -33,7 +33,7 @@ def create_index(client, collection_name, has_sparse, vector_size = VECTOR_SIZE,
                 )
             },
             sparse_vectors_config={
-                'sparse': models.SparseVectorParams()
+                'sparse': models.SparseVectorParams(modifier=models.Modifier.IDF)
             }
         )
         print(f"[*] Created collection with sparse vector: {collection_name}")
